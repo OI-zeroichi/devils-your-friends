@@ -425,7 +425,8 @@ figure {
 }
 
 .panel--shirokuro .panel__num {
-  background: #80fae2;
+  background: #000000;
+  color: #ffffff;
   border: 2px solid #000;
 }
 
