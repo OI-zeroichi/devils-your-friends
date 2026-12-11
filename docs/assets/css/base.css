@@ -363,17 +363,6 @@ figure {
   box-shadow: 2px 2px 0 #1a1a1a;
 }
 
-.panel__num {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 1;
-  font-weight: 900;
-  font-size: 1.8rem;
-  box-shadow: 3px 3px 0 #000;
-  line-height: 1.2;
-  padding: 0.1rem 0.6rem;
-}
 
 .panel__body {
   container-type: inline-size;
@@ -424,11 +413,6 @@ figure {
   color: #222222;
 }
 
-.panel--shirokuro .panel__num {
-  background: #000000;
-  color: #ffffff;
-  border: 2px solid #000;
-}
 
 .panel--shirokuro {
   min-height: 24rem;
@@ -493,11 +477,9 @@ figure {
   z-index: 1;
 }
 
-.panel--shirokuro .panel__num,
 .panel--shirokuro .panel__cta {
   z-index: 3;
 }
-
 .panel--shirokuro .panel__cta {
   background: #000000;
   color: #ffffff;
@@ -530,11 +512,6 @@ figure {
   isolation: isolate;
 }
 
-.panel--dogusare .panel__num {
-  background: #f43b2c;
-  color: #111111;
-  border: 2px solid #000;
-}
 
 .panel--dogusare .panel__media {
   position: absolute;
@@ -965,10 +942,6 @@ figure {
     right: calc(100% - var(--cut) + 6% + 1.25rem);
   }
 
-  .panel--dogusare .panel__num {
-    left: auto;
-    right: 0.75rem;
-  }
 
   .works__grid::after {
     content: "";
@@ -1087,10 +1060,6 @@ figure {
     bottom: calc((100 - var(--cutn)) * 1% + 8%);
   }
 
-  .panel--dogusare .panel__num {
-    top: auto;
-    bottom: 0.75rem;
-  }
 
   .works__grid:has(.panel--shirokuro:hover),
   .works__grid:has(.panel--shirokuro:active),
