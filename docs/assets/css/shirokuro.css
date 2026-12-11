@@ -732,8 +732,8 @@ a.sk-thumb[aria-current="page"]::after {
 
 .sk-x--alt {
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  font-weight: 900;
-  -webkit-text-stroke: 0.02em currentColor;
+  font-weight: 700;
+  -webkit-text-stroke: 0;
   color: var(--ink-strong);
 }
 
