@@ -575,15 +575,15 @@ a.sk-thumb[aria-current="page"]::after {
 }
 
 .sk-split__figure {
-  margin: 48px 0 0;
+  margin: 28px 0 0;
   text-align: center;
 }
 
 .sk-split__figure img {
   display: block;
-  max-width: 100%;
+  max-width: calc(100% - 40px);
   height: auto;
-  margin: 0 auto;
+  margin: 20px auto;
 }
 
 .sk-split--text {
@@ -896,7 +896,7 @@ a.sk-thumb[aria-current="page"]::after {
 
   .sk-split__figure img {
     max-width: 260px;
-    margin: 0 auto;
+    margin: 20px auto;
   }
 
   .sk-pager .sk-btn {
