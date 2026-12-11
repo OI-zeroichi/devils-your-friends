@@ -530,56 +530,6 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 100px;
 }
 
-#story + #world {
-  margin-top: 40px;
-}
-
-/* 作品トップの注釈：カードにせず、目立たない小さな文字で */
-/* 作品トップは内容が短いので、フッターを画面の下に固定せず、内容のすぐ下に付ける（下は黒） */
-html:has(.sk-note) {
-  background: #000000;
-}
-
-body.sk-page--top {
-  min-height: 0;
-}
-
-.sk-note {
-  margin: 60px 12px 24px;
-  color: #555555;
-  font-size: 10px;
-  line-height: 1.7;
-}
-
-/* 見えない入れ物。幅を中身に合わせて、ページの中央に置く。中の文字は左揃え */
-.sk-note__box {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.sk-note__title {
-  margin: 0 0 6px;
-  font-size: 10px;
-  font-weight: 400;
-}
-
-.sk-note ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sk-note li {
-  padding-left: 1em;
-  text-indent: -1em;
-}
-
-.sk-note li::before {
-  content: "・";
-}
-
 .sk-about .sk-band-title {
   margin-top: 50px;
 }
