@@ -534,26 +534,35 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 40px;
 }
 
-#world .sk-sub-title {
-  margin-left: -0.5em;
-  margin-bottom: 12px;
-  font-size: 17px;
-}
-
-#world .sk-card {
+/* 作品トップの注釈：カードにせず、目立たない小さな文字で */
+.sk-note {
+  width: calc(100% - 24px);
   max-width: 640px;
-  padding: 28px 32px;
-  font-size: 14px;
+  margin: 40px auto 0;
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
-#world .sk-card li + li {
-  margin-top: 2px;
+.sk-note__title {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 400;
 }
 
-@media (max-width: 760px) {
-  #world .sk-card {
-    padding: 20px;
-  }
+.sk-note ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sk-note li {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.sk-note li::before {
+  content: "・";
 }
 
 .sk-about .sk-band-title {
