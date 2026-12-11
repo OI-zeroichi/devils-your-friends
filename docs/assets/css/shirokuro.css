@@ -536,6 +536,24 @@ a.sk-thumb[aria-current="page"]::after {
 
 #world .sk-sub-title {
   margin-left: -0.5em;
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+#world .sk-card {
+  max-width: 640px;
+  padding: 28px 32px;
+  font-size: 14px;
+}
+
+#world .sk-card li + li {
+  margin-top: 2px;
+}
+
+@media (max-width: 760px) {
+  #world .sk-card {
+    padding: 20px;
+  }
 }
 
 .sk-about .sk-band-title {
