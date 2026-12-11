@@ -1191,6 +1191,10 @@ body:has(.works) .intro__about {
   body:has(.works) .intro__lead {
     display: none;
   }
+
+  body:has(.works) .intro a.intro__about {
+    font-size: 0.72rem;
+  }
 }
 
 body:has(.works) .site-footer {
