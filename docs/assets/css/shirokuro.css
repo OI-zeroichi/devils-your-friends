@@ -201,6 +201,11 @@ body.theme-shirokuro {
   margin-bottom: 30px;
 }
 
+/* あらすじ：見出しとカードの間を詰める。絵ログの見出しと最初の文の間（20px）と同じにそろえる */
+#story .sk-big-title {
+  margin-bottom: 20px;
+}
+
 .sk-sub-title {
   margin-bottom: 20px;
   font-size: 22px;
