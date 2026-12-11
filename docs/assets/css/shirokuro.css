@@ -1005,7 +1005,11 @@ a.sk-thumb[aria-current="page"]::after {
 .sk-story-next {
   display: flex;
   justify-content: center;
-  margin: 32px 0 0;
+  margin: 64px 0;
+}
+
+.sk-story .sk-story-next {
+  margin: 64px 0;
 }
 
 .sk-story-next .sk-btn {
