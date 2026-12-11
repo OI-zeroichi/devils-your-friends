@@ -6,8 +6,6 @@
   <meta name="robots" content="noindex">
   <title>ページが見つかりません — OI / zeroichi</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1a1a'/%3E%3Ctext x='32' y='42' font-size='28' font-family='sans-serif' font-weight='700' fill='%23f6f5f2' text-anchor='middle'%3EOI%3C/text%3E%3C/svg%3E" type="image/svg+xml">
-  <!-- 404 はどの階層のURLでも同じファイルが返るため、CSSはページ内に埋め込む。
-       リンクは仮に相対パス。公開URLが決まったら <base href="https://…/"> を足すか絶対URLに差し替える（notes/06-implementation.md）。 -->
   <style>
 /* base.css — 共通レイアウトと中立テーマ（トップ、作者、404）
    作品ページは shirokuro.css / dogusare.css で上書きする。 */
@@ -587,19 +585,15 @@ figure {
 </head>
 <body class="theme-neutral">
   <a class="skip-link" href="#main">本文へ移動</a>
-  <!-- ヘッダーは置かない（トップへは本文の「トップへ戻る」とフッターの家のアイコンから。2026-12-05、作者の指定） -->
   <main id="main">
     <div class="container narrow notfound">
-      <!-- 提案 -->
       <h1 class="page-title">404: ページが見つかりません😈</h1>
-      <!-- 提案 -->
       <p>お探しのページは、移動したか、まだありません。</p>
       <ul class="link-list">
         <li><a href="index.html">トップへ戻る</a></li>
       </ul>
     </div>
   </main>
-  <!-- フッターは全ページ共通：家のアイコン（サイトのトップへ）・© OI・注意書き（2026-12-05、作者の指定） -->
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a class="home-link site-footer__home" href="index.html" aria-label="OI / zeroichi のトップへ"><svg class="home-link__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" fill="currentColor"/></svg></a>

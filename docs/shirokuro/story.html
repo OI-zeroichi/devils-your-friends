@@ -14,13 +14,10 @@
 <body class="theme-shirokuro sk-page--sub">
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="sk-header">
-    <!-- ヘッダーは作品ごと。左上に作品名（ロゴ）、右端の家のアイコンでサイトのトップへ。ドぐされセブンと同じ並び（2026-12-04、作者の指定） -->
     <div class="sk-band">
-      <!-- ロゴ: 画像が届くまで Stick の文字（README「ロゴの差し替え」） -->
       <p class="sk-logo"><a href="index.html">白<span class="sk-ink">黒</span>ち<span class="sk-ink">ャ</span>ん<span class="sk-ink">ネ</span>る</a></p>
       <a class="home-link" href="../index.html" aria-label="OI / zeroichi のトップへ"><svg class="home-link__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" fill="currentColor"/></svg></a>
     </div>
-    <!-- メニューは「キャラクター・あらすじ・絵ログ」。作品トップはキャラクター一覧。パンくずは階層が浅いので外した（2026-12-05、作者の指定） -->
     <nav class="sk-nav" aria-label="作品内">
       <ul>
         <li><a class="sk-btn" href="index.html">キャラクター</a></li>
@@ -30,18 +27,15 @@
     </nav>
   </header>
   <main id="main">
-    <!-- あらすじは作品トップから story.html に分けた（2026-12-05、作者の指定）。あらすじの下に、もとの世界観のカード -->
     <section id="story" class="sk-block" aria-labelledby="story-title">
       <h1 id="story-title" class="sk-big-title">あらすじ</h1>
       <div class="sk-card sk-story">
-        <!-- 台詞と大事な語は、大きさ・太さ・色をわざとばらして強調（2026-12-04、作者の指定） -->
         <p>平凡な会社員を自称する「<span class="sk-x sk-x--white">白</span>」。</p><p>同じ<span class="sk-x sk-x--heavy">バツ目</span>の人たちが行き交う街で、白だけが<span class="sk-x sk-x--big">真っ白</span>なことを除けば、毎日は規則正しく過ぎていく。</p>
         <p>ある日の帰り道、路地の壁から飛び出してきた謎の博士・<span class="sk-x sk-x--alt sk-x--big">シロカブ</span>とぶつかり、彼の<span class="sk-x sk-x--mark">ヘンな機械</span>を壊してしまう。突きつけられた弁償の金額は、どう見ても<span class="sk-x sk-x--heavy">桁がおかしい……</span></p>
         <p><span class="sk-x sk-x--alt sk-x--speech">「払エないナラ、働イて返しテ」</span>――そのまま連れていかれたのは、逃げ出した謎の生き物「<span class="sk-x sk-x--tarako">タラコ</span>」の捜索だった。</p>
         <p>閉鎖された<span class="sk-x sk-x--mark">地下街</span>の奥で見つけたのは、タラコに飲み込まれかけた <span class="sk-x sk-x--black">クロ</span>。</p><p><span class="sk-x sk-x--black sk-x--tilt">「白と黒ダ」</span>と笑うクロの手を、白は<span class="sk-x sk-x--heavy">つかむ</span>。</p>
         <p>こうして白は、<span class="sk-x sk-x--mark">シロカブ博士の研究所</span>で<span class="sk-x sk-x--big">バイト</span>（という名の<span class="sk-x sk-x--big">借金返済</span>）をすることになり、家にはなぜかクロが<span class="sk-x sk-x--big">居候</span>することに。</p>
         <p>ちょっとだけ（？）忙しくなった、平凡な毎日。<br>だが、このタラコ事件は、平凡を動かすほんの始まりにすぎないのであった──</p><p class="sk-story__next"><span class="sk-x sk-x--heavy sk-x--big">つづく</span></p>
-        <!-- あらすじのカードの中、「つづく」の下・絵の上に、キャラクター紹介へのボタン（読み終わったらすぐ次へ。2026-12-05、作者の指定） -->
         <p class="sk-story-next"><a class="sk-btn" href="index.html">キャラクター紹介へ！</a></p>
                <figure class="sk-split__figure">
             <img src="../assets/shirokuro/about-illust.webp" alt="2人のキャラクターが握手している絵。「約束はできないけど」の書き文字" width="500" height="533" loading="lazy" decoding="async">
@@ -49,8 +43,6 @@
       </div>
     </section>
 
-    <!-- 世界観のカード（もとの world.html。文言は f4d25d8 のまま）を、あらすじの下に移した（2026-12-05、総監督の指示。world.html は削除）。
-         見出し「世界観」は付けず、カードの見出しをこの節の見出しにした -->
     <section id="world" class="sk-block" aria-labelledby="world-title">
       <div class="sk-card sk-about">
           <h2 id="world-title" class="sk-sub-title">（この作品についての補足）</h2>
@@ -66,10 +58,8 @@
       </div>
     </section>
 
-    <!-- 絵ログは独立したページ elog/index.html に移した（2026-12-04、作者の判断） -->
 
   </main>
-  <!-- フッターは全ページ共通：家のアイコン（サイトのトップへ）・© OI・注意書き（2026-12-05、作者の指定） -->
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a class="home-link site-footer__home" href="../index.html" aria-label="OI / zeroichi のトップへ"><svg class="home-link__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" fill="currentColor"/></svg></a>
