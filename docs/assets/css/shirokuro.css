@@ -536,17 +536,17 @@ a.sk-thumb[aria-current="page"]::after {
 
 /* 作品トップの注釈：カードにせず、目立たない小さな文字で */
 .sk-note {
-  width: calc(100% - 24px);
-  max-width: 640px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
   margin: 40px auto 0;
   color: #555555;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
 .sk-note__title {
   margin: 0 0 4px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
 }
 
