@@ -1170,6 +1170,14 @@ body:has(.works) .intro__about {
   .panel--dogusare .panel__cta {
     display: none;
   }
+
+  /* パネル全体をタップで作品へ（作品名のリンクを、パネルいっぱいに広げる） */
+  .panel .panel__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+  }
 }
 
 body:has(.works) .site-footer {
