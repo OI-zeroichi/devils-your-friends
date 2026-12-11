@@ -1009,7 +1009,7 @@ a.sk-thumb[aria-current="page"]::after {
 }
 
 .sk-story .sk-story-next {
-  margin: 64px 0;
+  margin: 56px 0 70px;
 }
 
 .sk-story-next .sk-btn {
