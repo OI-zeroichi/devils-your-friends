@@ -545,13 +545,18 @@ body:has(.sk-note) {
 }
 
 .sk-note {
-  max-width: 640px;
-  margin: 60px auto 24px;
-  padding: 0 12px;
+  margin: 60px 12px 24px;
   color: #555555;
   font-size: 14px;
   line-height: 1.7;
-  text-align: center;
+}
+
+/* 見えない入れ物。幅を中身に合わせて、ページの中央に置く。中の文字は左揃え */
+.sk-note__box {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
 }
 
 .sk-note__title {
@@ -564,6 +569,15 @@ body:has(.sk-note) {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.sk-note li {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.sk-note li::before {
+  content: "・";
 }
 
 .sk-about .sk-band-title {
