@@ -1073,8 +1073,13 @@ figure {
   }
 
   .panel--dogusare .panel__body {
-    padding: 0 1.25rem 4.5rem;
-    padding-top: calc((100svh - var(--bar)) * var(--cutn) / 100 + 4svh);
+    padding: 0 1.25rem 3.5rem;
+    padding-top: calc((100svh - var(--bar)) * var(--cutn) / 100 + 9svh);
+  }
+
+  .panel--dogusare .panel__title {
+    font-size: min(6rem, 16.5cqi);
+    letter-spacing: -0.05em;
   }
 
   .panel--shirokuro .panel__cta {
