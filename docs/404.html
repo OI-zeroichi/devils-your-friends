@@ -7,8 +7,6 @@
   <title>ページが見つかりません — OI / zeroichi</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1a1a'/%3E%3Ctext x='32' y='42' font-size='28' font-family='sans-serif' font-weight='700' fill='%23f6f5f2' text-anchor='middle'%3EOI%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <style>
-/* base.css — 共通レイアウトと中立テーマ（トップ、作者、404）
-   作品ページは shirokuro.css / dogusare.css で上書きする。 */
 
 :root {
   --bg: #f6f5f2;
@@ -44,7 +42,6 @@ body {
   line-break: strict;
 }
 
-/* フッターを画面の下端に付ける（base.css と同じ。2026-12-05） */
 body {
   display: flex;
   flex-direction: column;
@@ -130,7 +127,6 @@ figure {
   max-width: 40em;
 }
 
-/* ---------- スキップリンク ---------- */
 .skip-link {
   position: absolute;
   left: 0.5rem;
@@ -147,7 +143,6 @@ figure {
   top: 0.5rem;
 }
 
-/* ---------- ヘッダー ---------- */
 .site-header {
   border-bottom: 3px solid var(--line);
   background: var(--bg);
@@ -210,7 +205,6 @@ figure {
   font-size: 0.95rem;
 }
 
-/* 家のアイコン（base.css と同じ） */
 .home-link {
   display: inline-flex;
   align-items: center;
@@ -229,11 +223,8 @@ figure {
   opacity: 0.7;
 }
 
-/* ---------- フッター（base.css と同じ。2026-12-05、作者の指定で他のページにそろえた） ----------
-   全ページ共通のデザイン（2026-12-04、作者の指定）。作品ごとのテーマに左右されないよう、色と書体はここで決め打ちにする。
-   黒の面に白い文字、中央寄せ（もとは白黒ちゃんねるのフッターの形） */
 .site-footer {
-  margin-top: 3rem; /* 6rem から詰めた（2026-12-05、作者の指定） */
+  margin-top: 3rem;
   background: #000000;
   color: rgba(255, 255, 255, 0.85);
   font-family: var(--font);
@@ -245,7 +236,7 @@ figure {
 .site-footer__inner {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem; /* 4rem から低く（2026-12-05、作者の指定） */
+  padding: 1.5rem 1.25rem;
 }
 
 .site-footer a {
@@ -270,20 +261,17 @@ figure {
   color: #ffffff;
 }
 
-/* 家のアイコン → © OI → 注意書きの順（2026-12-05、作者の指定） */
 .site-footer__copy {
   margin: 0.25rem 0 0;
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* 注意書きは小さく、© OI と同じ色で、© OI のすぐ下に（2026-12-05、作者の指定） */
 .site-footer__note {
   margin: 0;
-  color: rgba(255, 255, 255, 0.7); /* © OI と同じ色（2026-12-05、作者の指定） */
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.75rem;
 }
 
-/* ---------- 共通部品 ---------- */
 .page-title {
   font-size: clamp(1.8rem, 6vw, 2.8rem);
   margin: 2.5rem 0 1.5rem;
@@ -308,7 +296,6 @@ figure {
   font-weight: 700;
 }
 
-/* ---------- トップ ---------- */
 .intro {
   padding: 3.5rem 0 2.5rem;
 }
@@ -377,7 +364,6 @@ figure {
   text-decoration: none;
 }
 
-/* パネル全体をクリック可能にする（リンクは1つだけ） */
 .panel__link::after {
   content: "";
   position: absolute;
@@ -459,7 +445,6 @@ figure {
   outline-color: #1a1a1a;
 }
 
-/* ---------- 作者ページ ---------- */
 .block {
   margin: 0 0 2.5rem;
   padding-top: 1.5rem;
@@ -562,7 +547,6 @@ figure {
   padding-bottom: 2rem;
 }
 
-/* ---------- 動きを減らす ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

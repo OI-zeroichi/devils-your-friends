@@ -1,7 +1,4 @@
-/* dela-gothic-one.css — Dela Gothic One（The Dela Gothic Project Authors、SIL OFL 1.1。ライセンス文は同じフォルダの OFL.txt）
-   https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap を 2026-12-05 に一度だけ取得し、
-   unicode-range ごとの woff2（123個）をこのフォルダに保存して、url() を相対パスに書き換えたもの。
-   ブラウザはページで使う文字を含む woff2 だけを読み込む。Google へのリクエストは出ない。 */
+/* Dela Gothic One（The Dela Gothic Project Authors、SIL OFL 1.1）。ライセンス文は同じフォルダの OFL.txt */
 @font-face {
   font-family: 'Dela Gothic One';
   font-style: normal;

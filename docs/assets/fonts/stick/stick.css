@@ -1,7 +1,4 @@
-/* stick.css — Stick（Fontworks、SIL OFL 1.1。ライセンス文は同じフォルダの OFL.txt）
-   https://fonts.googleapis.com/css2?family=Stick&display=swap を 2026-12-04 に一度だけ取得し、
-   unicode-range ごとの woff2（123個）をこのフォルダに保存して、url() を相対パスに書き換えたもの。
-   ブラウザはページで使う文字を含む woff2 だけを読み込む。Google へのリクエストは出ない。 */
+/* Stick（Fontworks、SIL OFL 1.1）。ライセンス文は同じフォルダの OFL.txt */
 @font-face {
   font-family: 'Stick';
   font-style: normal;

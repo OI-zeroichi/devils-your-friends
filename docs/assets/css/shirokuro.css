@@ -1,14 +1,10 @@
-/* shirokuro.css — 白黒ちゃんねる（ミントの地＋黒2px枠とベタ影のカード＋Stick の手書き文字）
-   設計: notes/09-shirokuro-redesign.md。見た目の参考: references/uchinoko/style.css（作者の STUDIO を再構成したもの）
-   クラスは base.css とぶつからないように sk- で始める。切り替え点は 760px の1か所（参考どおり）。
-   フォント: Stick は ../fonts/stick/stick.css（各ページの <link>）。サイトの帯とフッターはシステムフォント（base.css の --font）。 */
 
 .theme-shirokuro {
   --bg: #d5fff6;
   --surface: #ffffff;
   --text: #333333;
   --ink-strong: #111111;
-  --ink-muted: #666666;           /* 参考は rgba(51,51,51,.3)。コントラストのため変更（09 2-4） */
+  --ink-muted: #666666;
   --accent: #80fae2;
   --line: #000000;
   --focus: #000000;
@@ -21,7 +17,7 @@
 
 body.theme-shirokuro {
   font-family: var(--sk-font);
-  font-synthesis: none;            /* Stick は400だけ。疑似太字を出さない */
+  font-synthesis: none;
   line-height: 1.4;
 }
 
@@ -42,9 +38,6 @@ body.theme-shirokuro {
   margin: 0;
 }
 
-/* 上の3つは :where() で詳細度を0にして、base.css の h1〜h4・p・ul の指定だけを打ち消す（sk- の部品の指定が勝つように） */
-
-/* ---------- 外部リンクの印（data: URI のマスク。外部への通信ではない） ---------- */
 .sk-ext::after {
   content: "";
   display: inline-block;
@@ -57,16 +50,14 @@ body.theme-shirokuro {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ---------- ヘッダー ---------- */
 .sk-header {
   box-sizing: border-box;
-  width: 100%; /* body を縦の flex にしたので、幅を明示しないと中身の幅に縮む（2026-12-05） */
+  width: 100%;
   max-width: var(--sk-content-w);
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* 帯は右端の家のアイコン（サイトのトップへ）だけ。作品名はすぐ下のロゴ（2026-12-04、作者の指定） */
 .sk-band {
   display: flex;
   flex-wrap: wrap;
@@ -100,33 +91,26 @@ body.theme-shirokuro {
   font-weight: 700;
 }
 
-/* ロゴ（画像が届くまでは Stick の文字。README「ロゴの差し替え」）。
-   左上に置き、右端の家のアイコンと1行に並べる（2026-12-04、作者の指定。ドぐされセブンと同じ並び） */
 .sk-logo {
   margin: 0;
   text-align: center;
   font-family: var(--sk-font);
   font-size: clamp(2.4rem, 7.2vw, 3.6rem);
   line-height: 1.2;
-  /* キャラ名と同じ、白抜きの文字＋黒いふち＋影（2026-12-05、作者の指定） */
   color: #ffffff;
   -webkit-text-stroke: 5px #000000;
   paint-order: stroke fill;
   text-shadow: 4px 4px 0 #000000;
-  white-space: nowrap; /* ロゴなので改行しない（2026-12-05、作者の指定） */
-  letter-spacing: -0.15em; /* 字間を詰める（2026-12-05、作者の指定） */
+  white-space: nowrap;
+  letter-spacing: -0.15em;
 }
 
-/* ロゴの大きさでページに強弱を付ける（2026-12-05、作者の指定）：
-   作品のトップ（キャラクター一覧）は大きく、あらすじ・絵ログは小さく。キャラクターの各ページはふつうのまま */
 .sk-page--top .sk-logo {
   font-size: clamp(3.1rem, 12vw, 5.7rem);
   -webkit-text-stroke-width: 6px;
   text-shadow: 5px 5px 0 #000000;
 }
 
-/* 作品トップだけ、ロゴとメニューの上下にゆとりを持たせる。
-   メニューの下はキャラクターの絵まで。見出し「キャラクター」は画面では隠した（2026-12-05、作者の指定） */
 .sk-page--top .sk-band {
   padding-top: 48px;
 }
@@ -141,7 +125,6 @@ body.theme-shirokuro {
   text-shadow: 3px 3px 0 #000000;
 }
 
-/* ロゴを中央に置き、家のアイコンは右端のまま（2026-12-05、作者の指定）。左の空きの列で釣り合いをとる */
 .sk-header .sk-band {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -161,7 +144,6 @@ body.theme-shirokuro {
   text-decoration: none;
 }
 
-/* ナビボタン */
 .sk-nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -178,7 +160,6 @@ body.theme-shirokuro {
   min-width: 150px;
   min-height: 44px;
   padding: 6px 12px;
-  /* ホバーで、左上から黄色が斜めにスライドしてくる（トップの白黒カードと同じ動き。2026-12-05、作者の指定） */
   --sk-btn-bg: var(--accent);
   background: linear-gradient(135deg, #ffe14d 50%, var(--sk-btn-bg) 50%) 100% 100% / 300% 300%;
   border: var(--sk-border);
@@ -200,7 +181,6 @@ body.theme-shirokuro {
   --sk-btn-bg: #ffffff;
 }
 
-/* ---------- カード（白、黒2px枠、ベタ影） ---------- */
 .sk-card {
   width: calc(100% - 24px);
   max-width: var(--sk-content-w);
@@ -211,26 +191,22 @@ body.theme-shirokuro {
   box-shadow: var(--sk-shadow);
 }
 
-/* 大見出し（ほかの子、絵ログ、トップの各節） */
 .sk-big-title {
   margin-bottom: 50px;
   text-align: center;
   font-size: 48px;
 }
 
-/* キャラクター一覧の見出しの下は、少し詰める（2026-12-05、作者の指定） */
 #characters .sk-big-title {
   margin-bottom: 30px;
 }
 
-/* 控えめな小見出し（カードの中の補足など） */
 .sk-sub-title {
   margin-bottom: 20px;
   font-size: 22px;
   color: #555555;
 }
 
-/* 帯の見出し（上下だけ黒2px実線） */
 .sk-band-title {
   margin-top: 10px;
   padding: 4px;
@@ -241,7 +217,6 @@ body.theme-shirokuro {
   line-height: 42px;
 }
 
-/* ---------- キャラページ ---------- */
 .sk-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -264,13 +239,11 @@ body.theme-shirokuro {
   padding: 0 10px;
 }
 
-/* 名前は全員、文字（Stick）だけで見せる。名前ロゴ画像は使わない（2026-12-04、作者の判断） */
 .sk-name {
   display: flex;
   flex-direction: column-reverse;
   align-items: flex-start;
   font-size: clamp(64px, 9vw, 88px);
-  /* あらすじの「白」と同じ、白抜きの文字＋黒いふち＋影（2026-12-04、作者の指定） */
   color: #ffffff;
   -webkit-text-stroke: 7px #000000;
   paint-order: stroke fill;
@@ -379,11 +352,10 @@ body.theme-shirokuro {
   width: 100%;
 }
 
-/* 前後のキャラと一覧へ戻る */
 .sk-pager {
   width: calc(100% - 24px);
   max-width: var(--sk-content-w);
-  margin: 0 auto; /* 中身はすべて画面に浮かせたので、本文には場所をとらない（2026-12-05） */
+  margin: 0 auto;
   display: flex;
   justify-content: center;
 }
@@ -393,15 +365,12 @@ body.theme-shirokuro {
   font-size: 20px;
 }
 
-/* 前後のキャラへのボタンは画面の下に浮かせて、いつも見えるようにする（2026-12-04、作者の指定）。
-   本文の流れにあった「キャラクター一覧に戻る」は外した（2026-12-05、作者の指定） */
 .sk-pager__side {
   display: contents;
 }
 
-/* 左右は同じ幅にそろえ、真ん中に上矢印（ページの先頭へ戻る。アイコンのみ）を置く（2026-12-04、作者の指定） */
 .sk-pager {
-  --sk-float-side: 160px; /* 200px から小さく（2026-12-05、作者の指定） */
+  --sk-float-side: 160px;
   --sk-float-top: 64px;
   --sk-float-gap: 16px;
 }
@@ -425,8 +394,6 @@ body.theme-shirokuro {
   flex: none;
 }
 
-/* 名前が長くて入らないときは「…」で切る。
-   白抜き＋黒ふち＋影も試したが、読みにくいのでふつうの文字に戻した（2026-12-04、作者の指定） */
 .sk-pager__name {
   min-width: 0;
   overflow: hidden;
@@ -447,8 +414,6 @@ body.theme-shirokuro {
   box-shadow: 4px 4px 0 0 #000000;
 }
 
-/* 広い画面では、前・上矢印・次の3つをひとかたまりにして、画面の右端に寄せる（2026-12-05、作者の指定）。
-   モバイル（760px 以下）は下の @media で、中央に並べる */
 .sk-pager {
   --sk-float-edge: calc(24px + env(safe-area-inset-right, 0px));
 }
@@ -466,19 +431,16 @@ body.theme-shirokuro {
   right: calc(var(--sk-float-edge) + var(--sk-float-side) + var(--sk-float-gap) * 2 + var(--sk-float-top));
 }
 
-/* 浮いたボタンがフッターの最後の行に重ならないように */
 body:has(.sk-pager__top) .site-footer__inner {
   padding-bottom: 140px;
 }
 
-/* ほかの子 */
 .sk-others {
   max-width: var(--sk-content-w);
-  margin: 70px auto 0; /* 前は 40px＋100px あいていたのを詰めた（2026-12-05、作者の指定） */
+  margin: 70px auto 0;
   padding: 0 50px;
 }
 
-/* キャラ一覧のマス（トップと「ほかの子」で共用） */
 .sk-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -499,13 +461,9 @@ a.sk-thumb:hover {
   transform: translateY(-4px);
 }
 
-/* 今のキャラ（aria-current）は、薄くせず、絵を赤い手書き風の丸で囲む（2026-12-05、総監督の指示）。
-   ホバーとキーボードのフォーカスでは、同じ形の黄色の丸（はじめはグレー。ボタンの黄色にそろえた）（hover-circle.svg）を出す（同日、総監督の指示）。現在地は赤のまま。
-   丸は絵だけを囲み、名前と肩書きにはかからない。絵の幅（最大134px、狭い画面ではマスの幅）に合わせて大きさが変わる。
-   丸は ::after の背景を差し替えるだけなので、出ても消えてもレイアウトは動かない。アニメーションは付けない */
 a.sk-thumb {
   position: relative;
-  container-type: inline-size;   /* 丸の大きさをマスの幅（cqi）から決める */
+  container-type: inline-size;
 }
 
 a.sk-thumb::after {
@@ -513,14 +471,13 @@ a.sk-thumb::after {
   position: absolute;
   left: 50%;
   top: calc(10px + min(134px, 100cqi) * 475 / 420 / 2);
-  width: min(134px * 1.2, 100cqi * 1.2, 100cqi + 14px);   /* 狭いマスでは、はみ出しを7pxまでにする（画面の端の余白は12px） */
+  width: min(134px * 1.2, 100cqi * 1.2, 100cqi + 14px);
   height: calc(min(134px, 100cqi) * 475 / 420 * 1.12);
   transform: translate(-50%, -50%) rotate(-2deg);
   background: center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
-/* タッチの端末でホバーの丸が残らないよう、ホバーはマウスなどのときだけ */
 @media (hover: hover) {
   a.sk-thumb:hover::after {
     background-image: url("../shirokuro/hover-circle.svg");
@@ -541,9 +498,8 @@ a.sk-thumb[aria-current="page"]::after {
 
 .sk-thumb__name {
   margin-top: 10px;
-  font-size: 22px; /* 26px から少し小さく（2026-12-04、作者の指定） */
+  font-size: 22px;
   line-height: 1.2;
-  /* 個別ページの名前と同じ、白い文字＋黒いふち＋影（2026-12-04、作者の指定） */
   color: #ffffff;
   -webkit-text-stroke: 4px #000000;
   paint-order: stroke fill;
@@ -555,14 +511,12 @@ a.sk-thumb[aria-current="page"]::after {
   font-size: 14px;
 }
 
-/* ---------- 作品トップ ---------- */
 .sk-wide {
   max-width: var(--sk-wide-w);
   margin: 100px auto 0;
   padding: 0 20px;
 }
 
-/* ページの最初の節は、上の余白をあけない（キャラクター・あらすじ・絵ログで見出しの高さをそろえる。2026-12-05、作者の指定） */
 #main > .sk-wide:first-child,
 #main > .sk-block:first-child {
   margin-top: 0;
@@ -576,17 +530,14 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 100px;
 }
 
-/* あらすじと補足は続きものなので、カードの間を詰める（2026-12-05） */
 #story + #world {
   margin-top: 40px;
 }
 
-/* 見出し頭の全角括弧「（」の左の空きを詰め、下の「・」と頭をそろえる */
 #world .sk-sub-title {
   margin-left: -0.5em;
 }
 
-/* 世界観（参考の「基本情報」の形） */
 .sk-about .sk-band-title {
   margin-top: 50px;
 }
@@ -607,7 +558,6 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 1.4em;
 }
 
-/* 箇条書き：テーマ全体で ul の黒丸を消しているので、ここだけ「・」を付ける。折り返した行は「・」の後ろにそろえる */
 .sk-about ul > li {
   padding-left: 1em;
   text-indent: -1em;
@@ -624,7 +574,6 @@ a.sk-thumb[aria-current="page"]::after {
   align-items: center;
 }
 
-/* あらすじの下のイラスト：中央に置き、上の文章との間をあける */
 .sk-split__figure {
   margin: 48px 0 0;
   text-align: center;
@@ -657,7 +606,6 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 20px;
 }
 
-
 .sk-pill {
   display: inline-flex;
   align-items: center;
@@ -677,8 +625,6 @@ a.sk-thumb[aria-current="page"]::after {
   filter: brightness(0.93);
 }
 
-
-/* 絵ログ */
 .sk-elog {
   text-align: center;
 }
@@ -718,24 +664,19 @@ a.sk-thumb[aria-current="page"]::after {
   border: var(--sk-border);
 }
 
-
-/* 絵ログの一覧ページ（elog/index.html）。パンくずの下なので上の余白を詰める */
 .sk-elog__archive {
   margin: 24px 0 32px;
   text-align: center;
 }
 
-/* あらすじの段落の間 */
 .sk-story p + p {
   margin-top: 1em;
 }
 
-/* 「つづく」は右寄せ（2026-12-05、作者の指定） */
 .sk-story .sk-story__next {
   text-align: right;
 }
 
-/* あらすじの強調（台詞と大事な語。大きさ・太さ・色をわざとばらす。2026-12-04、作者の指定） */
 .sk-story {
   line-height: 2;
 }
@@ -745,7 +686,6 @@ a.sk-thumb[aria-current="page"]::after {
   line-height: 1;
 }
 
-/* Stick は400だけなので、太さはシステムフォントの900で出す */
 .sk-x--heavy {
   font-family: var(--font);
   font-weight: 900;
@@ -756,24 +696,20 @@ a.sk-thumb[aria-current="page"]::after {
   background: linear-gradient(transparent 55%, var(--accent) 55%);
 }
 
-/* 赤紫と枠はやめた（2026-12-04、作者の指定）。タラコはタラコの体の色のマーカー */
 .sk-x--tarako {
-  font-size: 1.35em;   /* 「タラコ」の文字をちょっと大きく（2026-12-07、作者の指定） */
-  white-space: nowrap;   /* 行の途中で「タラ／コ」と割れないように */
+  font-size: 1.35em;
+  white-space: nowrap;
   line-height: 1;
   background: linear-gradient(transparent 45%, #ffcfcf 45%);
 }
 
-/* シロカブは書体を変える（明朝の太字） */
 .sk-x--alt {
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  /* もっと太く（2026-12-04、作者の指定）。明朝体は太字の種類が少ないので、同じ色の細いふちを足して太らせる */
   font-weight: 900;
   -webkit-text-stroke: 0.05em currentColor;
   color: var(--ink-strong);
 }
 
-/* シロカブの台詞。名前（1.5倍）より少し小さく（2026-12-07、作者の指定） */
 .sk-x--speech {
   font-size: 1.2em;
 }
@@ -812,7 +748,6 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 20px;
 }
 
-/* ---------- 絵ログのページ（docs/shirokuro/elog/） ---------- */
 .sk-elog-page {
   text-align: center;
 }
@@ -829,7 +764,6 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 20px;
 }
 
-/* 長い説明文（常世）は左揃えで読みやすい幅に */
 .sk-elog-page__lead--long {
   max-width: 36em;
   margin-right: auto;
@@ -858,7 +792,6 @@ a.sk-thumb[aria-current="page"]::after {
   margin: 0 auto;
 }
 
-/* 区切りの文字（壱、弐、参、こゝまで、途中だよ…、以下、オマケ）。STUDIO は上下に150px 前後の余白 */
 .sk-comic__mark {
   margin: 60px 0;
   font-size: 36px;
@@ -875,15 +808,12 @@ a.sk-thumb[aria-current="page"]::after {
   margin-top: 10px;
 }
 
-/* 1つの説明文に2枚（過去話のオマケ） */
 .sk-comic__group {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* 過去話: 広い画面は見開き（.sk-only-wide）、760px 以下は単ページ（.sk-only-narrow）。
-   隠れている側の画像は、<picture> の <source> を透明の1px にして読み込ませない（dusk.html のコメント） */
 @media (min-width: 761px) {
   .sk-only-narrow {
     display: none;
@@ -896,7 +826,6 @@ a.sk-thumb[aria-current="page"]::after {
   }
 }
 
-/* 前後の絵ログ */
 .sk-elog-nav {
   width: calc(100% - 24px);
   max-width: var(--sk-content-w);
@@ -915,11 +844,7 @@ a.sk-thumb[aria-current="page"]::after {
   margin-left: auto;
 }
 
-/* フッターは全ページ共通（base.css の .site-footer。2026-12-04、作者の指定） */
-
-/* ---------- 760px 以下 ---------- */
 @media (max-width: 760px) {
-  /* メニューが3つになったので、狭い画面でも1段に3つ並べる（2026-12-05） */
   .sk-nav ul {
     flex-wrap: nowrap;
     gap: 8px;
@@ -996,7 +921,6 @@ a.sk-thumb[aria-current="page"]::after {
     width: var(--sk-float-side);
   }
 
-  /* モバイルは、上矢印を挟んで中央に並べる */
   .sk-pager .sk-pager__top {
     right: auto;
     left: calc(50% - var(--sk-float-top) / 2);
@@ -1046,7 +970,6 @@ a.sk-thumb[aria-current="page"]::after {
   }
 }
 
-/* ---------- 動きを減らす（base.css は transition を止めるだけなので、位置のずれもここで止める） ---------- */
 @media (prefers-reduced-motion: reduce) {
   .sk-btn:hover,
   a.sk-thumb:hover,
@@ -1055,7 +978,6 @@ a.sk-thumb[aria-current="page"]::after {
   }
 }
 
-/* 幅380px以下では、メニューの3つのボタンの文字が収まるよう小さくする（2026-12-05） */
 @media (max-width: 380px) {
   .sk-nav ul {
     gap: 6px;
@@ -1067,30 +989,25 @@ a.sk-thumb[aria-current="page"]::after {
   }
 }
 
-/* ロゴの「黒」「ャ」「ネ」（カタカナと「黒」）は、黒い文字に白いふち（ほかの字の逆。2026-12-05、作者の指定） */
 .sk-logo .sk-ink {
   color: #000000;
   -webkit-text-stroke-color: #ffffff;
 }
 
-/* 「黒」「ャ」「ネ」は影も白（ずれの幅はロゴの大きさごとに合わせる） */
 .sk-logo .sk-ink { text-shadow: 4px 4px 0 #ffffff; }
 .sk-page--top .sk-logo .sk-ink { text-shadow: 5px 5px 0 #ffffff; }
 .sk-page--sub .sk-logo .sk-ink { text-shadow: 3px 3px 0 #ffffff; }
 
-/* 「黒」「ャ」「ネ」の白いふちは、ほかの字より少しだけ細く（2026-12-05、作者の指定） */
 .sk-logo .sk-ink { -webkit-text-stroke-width: 4px; }
 .sk-page--top .sk-logo .sk-ink { -webkit-text-stroke-width: 5px; }
 .sk-page--sub .sk-logo .sk-ink { -webkit-text-stroke-width: 3px; }
 
-/* あらすじのカードの中、「つづく」の下・絵の上の「キャラクター紹介へ！」。中央寄せ（2026-12-05、作者の指定） */
 .sk-story-next {
   display: flex;
   justify-content: center;
   margin: 32px 0 0;
 }
 
-/* 全幅にはしない。モバイルの .sk-btn { width: 100% } を打ち消して、文字に合わせたほどほどの長さ（2026-12-05、作者の指定） */
 .sk-story-next .sk-btn {
   width: auto;
   min-width: 0;
