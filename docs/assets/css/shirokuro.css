@@ -535,9 +535,18 @@ a.sk-thumb[aria-current="page"]::after {
 }
 
 /* 作品トップの注釈：カードにせず、目立たない小さな文字で */
+/* 作品トップは内容が短いので、フッターを画面の下に固定せず、内容のすぐ下に付ける（下は黒） */
+html:has(.sk-note) {
+  background: #000000;
+}
+
+body:has(.sk-note) {
+  min-height: 0;
+}
+
 .sk-note {
   max-width: 640px;
-  margin: 60px auto 80px;
+  margin: 60px auto 24px;
   padding: 0 12px;
   color: #555555;
   font-size: 14px;
