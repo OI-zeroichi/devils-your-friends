@@ -1,0 +1,1272 @@
+/* base.css — 共通レイアウトと中立テーマ（トップ、作者、404）
+   作品ページは shirokuro.css / dogusare.css で上書きする。 */
+
+:root {
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --accent: #1a1a1a;
+  --line: #1a1a1a;
+  --line-sub: #d0cec8;
+  --focus: #1a1a1a;
+  --font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+/* 中身が少ないページでも、フッターを画面の下端に付ける（フッターの下に背景が見えないように。2026-12-05、作者の指定） */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+body > main {
+  flex: 1 0 auto;
+}
+
+body > .site-footer {
+  flex-shrink: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+[id] {
+  scroll-margin-top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.narrow {
+  max-width: 44rem;
+}
+
+.prose {
+  max-width: 40em;
+}
+
+/* ---------- スキップリンク ---------- */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--line);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------- ヘッダー ---------- */
+/* ヘッダーの代わりに、家のアイコンだけをページの頭に置く（作者ページ）。
+   本文と同じ幅で、見出しのすぐ上に左寄せ（2026-12-05、作者の指定） */
+.page-top {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%; /* body を縦の flex にしたので、幅を明示しないと中身の幅に縮む */
+  max-width: 44rem; /* .narrow と同じ */
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+
+.page-top .home-link {
+  margin-left: -0.6rem; /* アイコンの左端を本文の左端にそろえる（押せる範囲 44px の内側の余白ぶん） */
+}
+
+.page-top + main .page-title {
+  margin-top: 0.5rem;
+}
+
+.site-header {
+  border-bottom: 3px solid var(--line);
+  background: var(--bg);
+}
+
+.site-header__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+/* 作品のヘッダーの右端の家のアイコン（サイトのトップへ。2026-12-04、作者の指定） */
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  color: inherit;
+}
+
+.home-link__icon {
+  display: block;
+}
+
+.home-link:hover {
+  opacity: 0.7;
+}
+
+.global-nav ul,
+.work-nav ul {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.global-nav a,
+.work-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.global-nav a:hover,
+.work-nav a:hover {
+  border-bottom-color: currentColor;
+}
+
+.global-nav a[aria-current],
+.work-nav a[aria-current] {
+  border-bottom-color: currentColor;
+}
+
+.work-nav {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- フッター ----------
+   全ページ共通のデザイン（2026-12-04、作者の指定）。作品ごとのテーマに左右されないよう、色と書体はここで決め打ちにする。
+   黒の面に白い文字、中央寄せ（もとは白黒ちゃんねるのフッターの形） */
+.site-footer {
+  margin-top: 3rem; /* 6rem から詰めた（2026-12-05、作者の指定） */
+  background: #000000;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.site-footer__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem; /* 4rem から低く（2026-12-05、作者の指定） */
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+}
+
+.site-footer :focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.site-footer__home {
+  margin: 0;
+  color: #ffffff;
+}
+
+.site-footer__home:hover {
+  color: #ffffff;
+}
+
+/* 家のアイコン → © OI → 注意書きの順（2026-12-05、作者の指定） */
+.site-footer__copy {
+  margin: 0.25rem 0 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 注意書きは小さく、© OI と同じ色で、© OI のすぐ下に（2026-12-05、作者の指定） */
+.site-footer__note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7); /* © OI と同じ色（2026-12-05、作者の指定） */
+  font-size: 0.75rem;
+}
+
+/* ---------- 共通部品 ---------- */
+.page-title {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  margin: 2.5rem 0 1.5rem;
+}
+
+.link-list {
+  list-style: none;
+  margin: 0 0 1em;
+}
+
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.text-link {
+  font-weight: 700;
+}
+
+/* ---------- トップ ---------- */
+.intro {
+  padding: 1.5rem 0 2.5rem;
+}
+
+.intro__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.intro__title {
+  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* タイトルの右の「このサイトについて」（小さい文字のリンク） */
+.intro__about {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.85rem;
+}
+
+.intro__catch {
+  font-size: clamp(1.15rem, 4vw, 1.5rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.works__grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-auto-rows: 1fr; /* 縦に並んだときも、2枚を同じ高さにそろえる（2026-12-05、作者の指定） */
+}
+
+@media (min-width: 960px) {
+  .works__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  border: 3px solid #1a1a1a;
+  box-shadow: 6px 6px 0 #1a1a1a;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+/* 最初は影付き、ホバーで押し込まれて凹む（白黒ちゃんねるのボタンと同じ動き。両方のカード。2026-12-05、作者の指定） */
+.panel:hover,
+.panel:focus-within {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #1a1a1a;
+}
+
+.panel__num {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  font-weight: 900;
+  font-size: 1.8rem; /* 番号を大きく（2026-12-05、作者の指定） */
+  box-shadow: 3px 3px 0 #000; /* 「見てみる」と同じベタ影（2026-12-05、作者の指定） */
+  line-height: 1.2;
+  padding: 0.1rem 0.6rem;
+}
+
+.panel__body {
+  container-type: inline-size; /* 作品名の大きさをカードの幅に合わせるため */
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.panel__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+}
+
+/* 作品の説明は少し小さく（両方のカード。2026-12-05、作者の指定） */
+.panel__text {
+  font-size: 0.9em;
+}
+
+.panel__link {
+  text-decoration: none;
+}
+
+/* パネル全体をクリック可能にする（リンクは1つだけ） */
+.panel__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.panel__link:focus-visible {
+  outline: none;
+}
+
+.panel:focus-within {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 4px;
+}
+
+.panel__cta {
+  margin-top: auto;
+  align-self: flex-end;   /* カードの右下（2026-12-04、作者の指定） */
+  font-weight: 800;
+  padding: 0.5rem 1rem;
+  border: 2px solid currentColor;
+}
+
+.panel--shirokuro {
+  color: #222222;
+}
+
+.panel--shirokuro .panel__num {
+  background: #80fae2;
+  border: 2px solid #000;
+}
+
+/* 白黒のカード：カバー絵をカード全体に敷き、文字を重ねる。囲み線と影はほかのカードと同じ（2026-12-05、作者の指定）
+   最初は濃い青の地に文字が主役で、絵は薄く。ホバーで地が斜めにスライドしてミントグリーン（「01」と同じ色）になり（2026-12-10、作者の指定。もとは青緑→黄色）、絵が出てきて文字が引っ込む。
+   isolation で重なりをカードの中に閉じ、絵を文字の下（z-index:-1）に置く。
+   本文に position を付けないので、作品名のリンクの ::after がカード全体をおおい、カードのどこを押しても開く */
+.panel--shirokuro {
+  min-height: 24rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 地の色はカードそのものに付ける（絵がロゴの前に出ても、地の色でロゴが隠れないように） */
+.panel--shirokuro {
+  /* 左上が「01」と同じミントグリーン、右下が青の大きな板を置き、ホバーでずらして斜めにスライドさせる */
+  background: linear-gradient(135deg, #80fae2 50%, #0b2fa8 50%) 100% 100% / 300% 300%;
+  transition: transform 0.1s, box-shadow 0.1s, background-position 0.35s ease;
+}
+
+.panel--shirokuro:hover,
+.panel--shirokuro:focus-within {
+  background-position: 0 0;
+}
+
+.panel--shirokuro .panel__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.panel--shirokuro .panel__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  --zoom: 1.08; /* 絵のまわりの透明な余白が見えないよう、大きく表示する（2026-12-10、作者の指定） */
+  transform: scale(var(--zoom));
+  opacity: 0.2;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.panel--shirokuro:hover .panel__media img,
+.panel--shirokuro:focus-within .panel__media img {
+  opacity: 1;
+  transform: scale(calc(var(--zoom) * 1.08)); /* ホバーで絵を少し拡大（2026-12-05、作者の指定） */
+}
+
+/* 作品名・説明・「見てみる」は、カードの下側にまとめる（2026-12-05、作者の指定） */
+.panel--shirokuro .panel__body {
+  text-align: center; /* 作品名と説明は中央寄せ（2026-12-05、作者の指定） */
+}
+
+.panel--shirokuro .panel__title,
+.panel--shirokuro .panel__text {
+  transition: opacity 0.35s ease, color 0.35s ease;
+}
+
+/* 説明文は、ふだんは濃い青の地に白。ホバーでミントグリーンの地になったら濃い文字に戻す（2026-12-10、作者の指定） */
+.panel--shirokuro .panel__text {
+  color: #ffffff;
+}
+
+.panel--shirokuro:hover .panel__text,
+.panel--shirokuro:focus-within .panel__text {
+  color: #222222;
+}
+
+/* ホバーで、ロゴ・説明と絵の前後を入れ替える。文字は消さない（ふだんは文字が前、ホバーで絵が前。2026-12-05、作者の指定）。
+   絵は背景透過なので、すき間からロゴがのぞく。番号と「見てみる」はいつも一番前 */
+.panel--shirokuro:hover .panel__media,
+.panel--shirokuro:focus-within .panel__media {
+  z-index: 1;
+}
+
+.panel--shirokuro .panel__num,
+.panel--shirokuro .panel__cta {
+  z-index: 3;
+}
+
+.panel--shirokuro .panel__cta {
+  background: #80fae2;
+  border-color: #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* 作品名は、白黒ちゃんねるのロゴと同じ書き方（Stick の白抜き＋黒ふち＋影。2026-12-05、作者の指定） */
+.panel--shirokuro .panel__title {
+  font-family: "Stick", var(--font);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: min(5rem, 17cqi); /* カードの幅に合わせて縮め、1行に収める（2026-12-05、作者の指定） */
+  white-space: nowrap;
+  line-height: 1.2;
+  color: #ffffff;
+  -webkit-text-stroke: 5px #000000;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #000000;
+  letter-spacing: -0.15em; /* 字間を詰める（2026-12-05、作者の指定） */
+}
+
+.panel--shirokuro .panel__link {
+  color: inherit;
+}
+
+/* ドぐされセブンのカード：白黒のカードと同じ作り（2026-12-05、作者の指定）。
+   地は黒で、ホバーで左上から赤が斜めにスライドしてくる。作品名は Dela Gothic One、文字は中央寄せ。
+   カバー絵はまだない。.panel__media に <img> が入ると、白黒と同じく最初は薄く、ホバーで絵が出て文字が引っ込む */
+.panel--dogusare {
+  color: #f4eedf;
+  min-height: 24rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.panel--dogusare .panel__num {
+  background: #f43b2c;
+  color: #111111;
+  border: 2px solid #000;
+}
+
+.panel--dogusare .panel__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* 地は黒。ホバーで赤に変わる（斜めのスライドはなし。2026-12-05、作者の指定） */
+  background: #111111;
+  transition: background-color 0.35s ease;
+}
+
+/* 文字が落ちはじめてから、少し遅れて赤に変わる（2026-12-05、作者の指定）。遅れはホバーに入るときだけで、戻るときはすぐ */
+.panel--dogusare:hover .panel__media,
+.panel--dogusare:focus-within .panel__media {
+  background-color: #f43b2c;
+  transition-delay: 0.3s;
+}
+
+.panel--dogusare .panel__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08); /* 絵のまわりの透明な余白が見えないよう、大きく表示する（2026-12-10、作者の指定） */
+  opacity: 0.35; /* 0.2 から少し濃く（2026-12-05、作者の指定） */
+  transition: opacity 0.35s ease;
+}
+
+/* ホバーで絵は消え、地は真っ赤だけになる。地が赤に変わるのと同時に、同じ速さで消える（2026-12-05、作者の指定） */
+.panel--dogusare:hover .panel__media img,
+.panel--dogusare:focus-within .panel__media img {
+  opacity: 0;
+  transition-delay: 0.3s;
+}
+
+
+.panel--dogusare .panel__body {
+  text-align: center;
+}
+
+/* 作品名と説明をひとかたまりにして、カードの縦の真ん中に置く（両方のカード。2026-12-05、作者の指定）。
+   「見てみる」は右下に浮かせて流れから外し、真ん中の計算に入れない（入れると、その高さの半分だけ上に寄る） */
+.panel--shirokuro .panel__body,
+.panel--dogusare .panel__body {
+  justify-content: center;
+}
+
+.panel--shirokuro .panel__cta,
+.panel--dogusare .panel__cta {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  margin: 0;
+}
+
+.panel--dogusare .panel__title {
+  font-family: "Dela Gothic One", var(--font);
+  font-weight: 400;
+  font-synthesis: none;
+  color: #f43b2c;
+  font-size: min(4.6rem, 14cqi); /* 大きく。カードの幅に合わせて縮め、1行に収める（2026-12-05、作者の指定） */
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+.panel--dogusare .panel__text {
+  transition: color 0.35s ease;
+}
+
+/* ドぐされセブンのロゴ：1文字ずつ、ばらばらに少し傾ける（2026-12-05、作者の指定）。トップのカードと、作品トップの大見出しで使う */
+.d7-tilt > span {
+  display: inline-block;
+}
+
+/* 文字の間を詰める（2026-12-05、作者の指定） */
+.d7-tilt > span + span {
+  margin-left: -0.1em;
+}
+
+/* 1文字は二重：外の span が傾きと、後ろに残る黒い文字（::before）。中の span が赤い文字で、これが落ちる */
+.d7-tilt > span {
+  position: relative;
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+}
+
+.d7-tilt > span::before {
+  content: attr(data-c);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #111111;
+}
+
+/* ホバーから戻るときは、落ちた文字は上がってこず、元の位置にすっと戻って（見えないうちに）フェードで現れる（2026-12-05、作者の指定） */
+.d7-tilt > span > span {
+  display: inline-block;
+  transition: transform 0s, opacity 0.35s ease;
+}
+
+/* 傾き（--r）と上下のずれ（--y）、落ちる順番（--d、順不同にばらした） */
+.d7-tilt > span:nth-child(1) { --r: -8deg; --d: 0.18s; }
+.d7-tilt > span:nth-child(2) { --r: 6deg;  --y: 0.04em; --d: 0.03s; }
+.d7-tilt > span:nth-child(3) { --r: -4deg; --d: 0.27s; }
+.d7-tilt > span:nth-child(4) { --r: 9deg;  --y: -0.03em; --d: 0.09s; }
+.d7-tilt > span:nth-child(5) { --r: -7deg; --d: 0.33s; }
+.d7-tilt > span:nth-child(6) { --r: 5deg;  --y: 0.05em; --d: 0s; }
+.d7-tilt > span:nth-child(7) { --r: -6deg; --d: 0.21s; }
+
+/* ホバーで、赤い作品名が1文字ずつばらばらの順に下へ落ちて消え、後ろの黒い文字が残る（2026-12-05、作者の指定）。
+   重力っぽく加速して落ち、回りながら消える。カードの外はカードの枠で切れる。離すと元に戻る */
+.panel--dogusare:hover .d7-tilt > span > span,
+.panel--dogusare:focus-within .d7-tilt > span > span {
+  transform: translateY(3em) rotate(calc(var(--r, 0deg) * 3));
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.55, 0, 1, 0.45) var(--d), opacity 0.2s ease-in calc(var(--d) + 0.25s);
+}
+
+/* 説明は消さず、赤い地の上で黒にふわっと変わる（2026-12-05、作者の指定） */
+.panel--dogusare:hover .panel__text,
+.panel--dogusare:focus-within .panel__text {
+  color: #111111;
+  transition-delay: 0.3s; /* 地が赤くなるのに合わせる（黒い地の上で黒くなって消えないように） */
+}
+
+.panel--dogusare .panel__cta {
+  background: #f43b2c;
+  color: #111111;
+  border-color: #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* ---------- 作者ページ ---------- */
+.block {
+  margin: 0 0 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--line);
+}
+
+/* 最後の節の下はあけない（フッターの上が空きすぎないように。2026-12-05、作者の指定） */
+.block:last-of-type {
+  margin-bottom: 0;
+}
+
+.block h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+/* 作者ページの目次 */
+.about-toc {
+  margin: 0 0 2rem;
+}
+
+.about-toc ul {
+  margin: 0;
+  list-style: none;
+}
+
+.about-toc li {
+  margin: 0.35rem 0;
+}
+
+.about-toc ul ul {
+  padding-left: 1.2em;
+  font-size: 0.95em;
+}
+
+.about-toc a::before {
+  content: "→ ";
+}
+
+/* 作者ページ「ファンアート・二次創作」の作品ごとのルール */
+.terms-rules {
+  margin: 0 0 1em;
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.block h3 {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+/* 名前の左に丸いアイコン（トップの作者カードと同じ画像。2026-12-05、作者の指定） */
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile-icon {
+  flex: 0 0 auto;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Bluesky のリンクは紹介文のすぐ下に（2026-12-05、作者の指定） */
+.block p:has(+ .profile-link) {
+  margin-bottom: 0;
+}
+
+.profile-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.profile-name {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+.sns {
+  list-style: none;
+  margin: 0;
+  border-top: 1px solid var(--line-sub);
+}
+
+.sns li {
+  border-bottom: 1px solid var(--line-sub);
+}
+
+.sns li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 48px;
+  padding: 0.25rem 0;
+}
+
+/* リンクは名前だけ。押せる範囲は高さ44px確保 */
+.sns a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* 更新していない場所は取り消し線（リンクは残す。2026-12-05、作者の指定） */
+.sns a.sns__name--stale {
+  text-decoration-line: line-through;
+}
+
+.sns__name {
+  font-weight: 800;
+}
+
+.sns__note {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.mini-works {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .mini-works {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mini-work {
+  display: block;
+  padding: 1.25rem;
+  font-weight: 900;
+  font-size: 1.25rem;
+  text-decoration: none;
+  border: 3px solid #1a1a1a;
+}
+
+.mini-work:hover {
+  text-decoration: underline;
+}
+
+.mini-work--shirokuro {
+  background: #e6f2ec;
+  color: #222222;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.mini-work--dogusare {
+  background: #111111;
+  color: #f4eedf;
+  border-color: #111111;
+  border-left: 10px solid #f43b2c;
+}
+
+.mini-work--dogusare:focus-visible {
+  outline-color: #1a1a1a;
+}
+
+.notfound {
+  padding-bottom: 2rem;
+}
+
+/* ---------- 動きを減らす ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .panel:hover,
+  .panel:focus-within {
+    transform: none;
+  }
+
+  /* 絵は拡大のまま動かさない（余白を出さないための拡大は残す） */
+  .panel--shirokuro:hover .panel__media img,
+  .panel--shirokuro:focus-within .panel__media img {
+    transform: scale(var(--zoom));
+  }
+
+  .panel--dogusare:hover .panel__media img,
+  .panel--dogusare:focus-within .panel__media img {
+    transform: scale(1.08);
+  }
+}
+
+/* トップのカードの白黒ちゃんねる：「黒」「ャ」「ネ」は黒い文字に白いふち（2026-12-05、作者の指定） */
+.panel--shirokuro .panel__title .sk-ink {
+  color: #000000;
+  -webkit-text-stroke-color: #ffffff;
+}
+
+.panel--shirokuro .panel__title .sk-ink {
+  text-shadow: 4px 4px 0 #ffffff; /* 影も白 */
+}
+
+.panel--shirokuro .panel__title .sk-ink {
+  -webkit-text-stroke-width: 4px; /* 白いふちは少しだけ細く（2026-12-05、作者の指定） */
+}
+
+/* 広い画面（1024px 以上）では、トップのカードの作品名をもっと大きく（2026-12-10、作者の指定）。
+   上限を 5rem から 7.5rem に上げる。17cqi はそのままなので、カードが細いときは1行に収まるよう縮む */
+@media (min-width: 1024px) {
+  .panel--shirokuro .panel__title {
+    font-size: min(7.5rem, 17cqi);
+    -webkit-text-stroke-width: 6px;
+    text-shadow: 5px 5px 0 #000000;
+  }
+
+  .panel--shirokuro .panel__title .sk-ink {
+    -webkit-text-stroke-width: 5px;
+    text-shadow: 5px 5px 0 #ffffff;
+  }
+
+  /* ドぐされセブンの作品名も大きく。上限を 4.6rem から 7rem に（2026-12-10、作者の指定） */
+  .panel--dogusare .panel__title {
+    font-size: min(7rem, 14cqi);
+  }
+}
+
+/* ---------- トップ：広い画面では2作品を全画面で左右に並べ、中央を斜め線で分ける（2026-12-10、作者の指定） ----------
+   スマホは今までどおり縦並び。--cut が斜め線の中心（ホバーした側が少し広がる） */
+@media (min-width: 960px) {
+  body:has(.works) {
+    position: relative;
+  }
+
+  .works > .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .works__grid {
+    --cut: 50%;
+    position: relative;
+    display: block;
+    height: calc(100vh - var(--bar));
+    height: calc(100svh - var(--bar));
+    min-height: 34rem;
+    gap: 0;
+    transition: --cut 0.35s ease;
+  }
+
+  .works__grid:has(.panel--shirokuro:hover),
+  .works__grid:has(.panel--shirokuro:active),
+  .works__grid:has(.panel--shirokuro:focus-within) {
+    --cut: 63%;
+  }
+
+  .works__grid:has(.panel--dogusare:hover),
+  .works__grid:has(.panel--dogusare:active),
+  .works__grid:has(.panel--dogusare:focus-within) {
+    --cut: 37%;
+  }
+
+  /* 2枚とも全面に重ね、斜めに切り抜く。枠と影は、斜め線に任せてなくす */
+  .works__grid .panel {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    transition: none; /* 斜め線は --cut が動かすので、ここで重ねてイージングしない（動き出しが遅くなる） */
+  }
+
+  .works__grid .panel:hover,
+  .works__grid .panel:focus-within {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .works__grid .panel:focus-within {
+    outline: none;
+  }
+
+  .works__grid .panel--shirokuro {
+    clip-path: polygon(0 0, calc(var(--cut) + 6%) 0, calc(var(--cut) - 6%) 100%, 0 100%);
+  }
+
+  .works__grid .panel--dogusare {
+    clip-path: polygon(calc(var(--cut) + 6%) 0, 100% 0, 100% 100%, calc(var(--cut) - 6%) 100%);
+  }
+
+  /* 絵も、それぞれの見える側の真ん中に収まるように、斜め線の位置に合わせて幅を変える（2026-12-10、作者の指定） */
+  .panel--shirokuro .panel__media img,
+  .panel--dogusare .panel__media img {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+
+  /* 見える側は、上が 0〜cut+6%、下が 0〜cut-6% の台形で、真ん中は cut/2。
+     絵の左右の真ん中もそこにそろえる（左にはみ出した分はカードで切れる。2026-12-10、右寄りに見えたのを直した） */
+  .panel--shirokuro .panel__media img {
+    left: -6%;
+    width: calc(var(--cut) + 12%);
+  }
+
+  .panel--dogusare .panel__media img {
+    right: 0;
+    width: calc(100% - var(--cut) + 7%);
+  }
+
+  /* 文字は、斜め線にかからないよう、それぞれの見える側の真ん中へ寄せる */
+  .panel--shirokuro .panel__body {
+    padding-right: calc(100% - var(--cut) + 3%);
+  }
+
+  .panel--dogusare .panel__body {
+    padding-left: calc(var(--cut) + 3%);
+  }
+
+  /* 白黒の「見てみる」は、カードの右端だと斜め線の向こうに切れて見えないので、斜め線の下の端より左に置く（2026-12-10） */
+  .panel--shirokuro .panel__cta {
+    right: calc(100% - var(--cut) + 6% + 1.25rem);
+  }
+
+  .panel--dogusare .panel__num {
+    left: auto;
+    right: 0.75rem;
+  }
+
+  /* 斜め線（太い黒） */
+  .works__grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: #1a1a1a;
+    clip-path: polygon(
+      calc(var(--cut) + 6% - 4px) 0,
+      calc(var(--cut) + 6% + 4px) 0,
+      calc(var(--cut) - 6% + 4px) 100%,
+      calc(var(--cut) - 6% - 4px) 100%
+    );
+  }
+}
+
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+/* ---------- トップ：モバイルも、全画面で上下に並べ、中央を斜め線で分ける（2026-12-10、作者の指定）。
+   PCの斜め線を横にしたもの。上のカード（白黒）が左下がり、下のカード（ドぐされ）が右上がりの境目 ---------- */
+@media (max-width: 959px) {
+  .works > .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .works__grid {
+    --cutn: 50;
+    position: relative;
+    display: block;
+    height: calc(100vh - var(--bar));
+    height: calc(100svh - var(--bar));
+    min-height: 38rem;
+    gap: 0;
+  }
+
+  .works__grid .panel {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .works__grid .panel:hover,
+  .works__grid .panel:focus-within {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .works__grid .panel:focus-within {
+    outline: none;
+  }
+
+  /* 境目は、左が低く右が高い斜め線（中心は縦の50%） */
+  .works__grid .panel--shirokuro {
+    clip-path: polygon(0 0, 100% 0, 100% calc(var(--cutn) * 1% - 6%), 0 calc(var(--cutn) * 1% + 6%));
+  }
+
+  .works__grid .panel--dogusare {
+    clip-path: polygon(0 calc(var(--cutn) * 1% + 6%), 100% calc(var(--cutn) * 1% - 6%), 100% 100%, 0 100%);
+  }
+
+  .works__grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: #1a1a1a;
+    clip-path: polygon(
+      0 calc(var(--cutn) * 1% + 6% - 4px),
+      100% calc(var(--cutn) * 1% - 6% - 4px),
+      100% calc(var(--cutn) * 1% - 6% + 4px),
+      0 calc(var(--cutn) * 1% + 6% + 4px)
+    );
+  }
+
+  /* 絵も、それぞれの見える側の真ん中に収まるように、境目の位置に合わせて高さを変える（2026-12-10、作者の指定） */
+  .panel--shirokuro .panel__media img,
+  .panel--dogusare .panel__media img {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+
+  .panel--shirokuro .panel__media img {
+    top: 0;
+    height: calc(var(--cutn) * 1% + 7%);
+  }
+
+  .panel--dogusare .panel__media img {
+    bottom: 0;
+    height: calc(100% - var(--cutn) * 1% + 7%);
+  }
+
+  /* 文字は、それぞれの見える側の真ん中に寄せる */
+  .panel--shirokuro .panel__body {
+    padding: 4.5rem 1.25rem 0;
+    padding-bottom: calc((100svh - var(--bar)) * (100 - var(--cutn)) / 100 + 4svh);
+  }
+
+  .panel--dogusare .panel__body {
+    padding: 0 1.25rem 4.5rem;
+    padding-top: calc((100svh - var(--bar)) * var(--cutn) / 100 + 4svh);
+  }
+
+  .panel--shirokuro .panel__cta {
+    top: auto;
+    bottom: calc((100 - var(--cutn)) * 1% + 8%);
+  }
+
+  .panel--dogusare .panel__num {
+    top: auto;
+    bottom: 0.75rem;
+  }
+
+  /* ホバーや、指で押している間は、触れた側の領域が広がる（2026-12-10、作者の指定）。
+     スマホはホバーがないので、押している間だけ広がる */
+  .works__grid:has(.panel--shirokuro:hover),
+  .works__grid:has(.panel--shirokuro:active),
+  .works__grid:has(.panel--shirokuro:focus-within) {
+    --cutn: 63;
+  }
+
+  .works__grid:has(.panel--dogusare:hover),
+  .works__grid:has(.panel--dogusare:active),
+  .works__grid:has(.panel--dogusare:focus-within) {
+    --cutn: 37;
+  }
+
+  .works__grid {
+    transition: --cutn 0.35s ease;
+  }
+
+  /* 狭くなった側は、場所がないので、説明と「見てみる」をうすく消す */
+  .panel--shirokuro .panel__text,
+  .panel--shirokuro .panel__cta,
+  .panel--dogusare .panel__text,
+  .panel--dogusare .panel__cta {
+    transition: opacity 0.35s ease, color 0.35s ease;
+  }
+
+  .works__grid:has(.panel--dogusare:hover) .panel--shirokuro .panel__text,
+  .works__grid:has(.panel--dogusare:active) .panel--shirokuro .panel__text,
+  .works__grid:has(.panel--dogusare:focus-within) .panel--shirokuro .panel__text,
+  .works__grid:has(.panel--dogusare:hover) .panel--shirokuro .panel__cta,
+  .works__grid:has(.panel--dogusare:active) .panel--shirokuro .panel__cta,
+  .works__grid:has(.panel--dogusare:focus-within) .panel--shirokuro .panel__cta,
+  .works__grid:has(.panel--shirokuro:hover) .panel--dogusare .panel__text,
+  .works__grid:has(.panel--shirokuro:active) .panel--dogusare .panel__text,
+  .works__grid:has(.panel--shirokuro:focus-within) .panel--dogusare .panel__text,
+  .works__grid:has(.panel--shirokuro:hover) .panel--dogusare .panel__cta,
+  .works__grid:has(.panel--shirokuro:active) .panel--dogusare .panel__cta,
+  .works__grid:has(.panel--shirokuro:focus-within) .panel--dogusare .panel__cta {
+    opacity: 0;
+  }
+}
+
+@property --cutn {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 50;
+}
+
+/* ---------- トップ：タイトルバーは、いちばん上のヘッダー（2026-12-10、作者の指定）。
+   左にサイト名、右に「このサイトについて」。2作品は、その下の残りの画面いっぱいに置く ---------- */
+body:has(.works) {
+  --bar: 3.5rem;
+}
+
+body:has(.works) .intro {
+  padding: 0;
+  background: #1a1a1a;
+  color: #f6f5f2;
+}
+
+body:has(.works) .intro > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: none;
+  height: var(--bar);
+  padding: 0 1.25rem;
+}
+
+body:has(.works) .intro__head {
+  display: contents;
+}
+
+body:has(.works) .intro__title {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+body:has(.works) .intro__about,
+body:has(.works) .intro a {
+  min-height: 44px;
+  color: #f6f5f2;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+body:has(.works) .intro__lead {
+  order: 2;
+  flex: 1;
+  margin: 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #d0cec8;
+}
+
+body:has(.works) .intro__about {
+  order: 3;
+}
+
+@media (max-width: 959px) {
+  body:has(.works) .intro__lead {
+    display: none;
+  }
+}
+
+/* トップは、フッターの上に白いすき間を作らない（2026-12-10、作者の指定） */
+body:has(.works) .site-footer {
+  margin-top: 0;
+}

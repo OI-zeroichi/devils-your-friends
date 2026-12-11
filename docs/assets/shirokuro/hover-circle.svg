@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210" preserveAspectRatio="none">
+  <!-- 「ほかの子」のホバーとフォーカスで出す、手書き風の丸（2026-12-05、総監督の指示。グレーから黄色に、同日、作者の指定）。線の太さにむら、ゆがみ、書き終わりのはみ出し -->
+  <g fill="none" stroke="#ffe14d" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 14 C 82 4, 26 22, 13 82 C 2 138, 38 196, 104 199 C 164 202, 196 152, 190 98 C 185 44, 146 12, 92 13 C 72 14, 56 20, 44 30" stroke-width="7"/>
+    <path d="M24 60 C 14 92, 16 140, 48 172 C 70 192, 100 200, 128 196" stroke-width="4"/>
+    <path d="M176 52 C 192 82, 194 120, 180 150" stroke-width="3.5"/>
+  </g>
+</svg>
