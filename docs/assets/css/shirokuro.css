@@ -540,14 +540,14 @@ html:has(.sk-note) {
   background: #000000;
 }
 
-body:has(.sk-note) {
+body.sk-page--top {
   min-height: 0;
 }
 
 .sk-note {
   margin: 60px 12px 24px;
   color: #555555;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -561,7 +561,7 @@ body:has(.sk-note) {
 
 .sk-note__title {
   margin: 0 0 6px;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 400;
 }
 
