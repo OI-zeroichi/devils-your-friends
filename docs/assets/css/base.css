@@ -1165,6 +1165,10 @@ body:has(.works) .intro__about {
     font-size: 0.72rem;
   }
 
+  body:has(.works) .intro__title {
+    font-size: 1.05rem;
+  }
+
   /* スマホでは「見てみる」ボタンを出さない */
   .panel--shirokuro .panel__cta,
   .panel--dogusare .panel__cta {
